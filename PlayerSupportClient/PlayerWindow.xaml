@@ -1,0 +1,419 @@
+<Window x:Class="PlayerSupportClient.PlayerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Техподдержка" Height="680" Width="1080"
+        Loaded="Window_Loaded"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="PrimaryPink" Color="#FF93A8"/>
+
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource PrimaryPink}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+            <Setter Property="RenderTransform">
+                <Setter.Value>
+                    <ScaleTransform ScaleX="1" ScaleY="1"/>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Border x:Name="BtnBorder" Background="{TemplateBinding Background}" CornerRadius="12"/>
+                            <Border x:Name="StateOverlay" Background="Black" Opacity="0" CornerRadius="12" IsHitTestVisible="False"/>
+                            <ContentPresenter Margin="10,0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="StateOverlay" Storyboard.TargetProperty="Opacity" To="0.09" Duration="0:0:0.12"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="StateOverlay" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.12"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="StateOverlay" Storyboard.TargetProperty="Opacity" To="0.20" Duration="0:0:0.07"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="StateOverlay" Storyboard.TargetProperty="Opacity" To="0.09" Duration="0:0:0.09"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Trigger.EnterActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1.035" Duration="0:0:0.12">
+                                    <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1.035" Duration="0:0:0.12">
+                                    <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.EnterActions>
+                    <Trigger.ExitActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1.0" Duration="0:0:0.12">
+                                    <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1.0" Duration="0:0:0.12">
+                                    <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.ExitActions>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Trigger.EnterActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="0.96" Duration="0:0:0.07"/>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="0.96" Duration="0:0:0.07"/>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.EnterActions>
+                    <Trigger.ExitActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1.035" Duration="0:0:0.09"/>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1.035" Duration="0:0:0.09"/>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.ExitActions>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Opacity" Value="0.55"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Foreground" Value="#555"/>
+            <Setter Property="Background" Value="#FFF8FA"/>
+            <Setter Property="BorderBrush" Value="#FFD1DC"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <ToggleButton Background="{TemplateBinding Background}"
+                                          BorderBrush="{TemplateBinding BorderBrush}"
+                                          BorderThickness="{TemplateBinding BorderThickness}"
+                                          IsChecked="{Binding Path=IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                          Name="ToggleButton">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border Background="{TemplateBinding Background}"
+                                                BorderBrush="{TemplateBinding BorderBrush}"
+                                                BorderThickness="{TemplateBinding BorderThickness}"
+                                                CornerRadius="12">
+                                            <Path Data="M 0 0 L 4 4 L 8 0 Z" Fill="#FF93A8"
+                                                  HorizontalAlignment="Right" Margin="0,0,15,0" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+
+                            <ContentPresenter Content="{TemplateBinding SelectionBoxItem}"
+                                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                              ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"
+                                              IsHitTestVisible="False"
+                                              Margin="15,0,30,0"
+                                              VerticalAlignment="Center"/>
+
+                            <Popup AllowsTransparency="True" Focusable="False"
+                                   IsOpen="{TemplateBinding IsDropDownOpen}"
+                                   Name="Popup" Placement="Bottom" PopupAnimation="Slide">
+                                <Border Background="White" BorderBrush="#FFD1DC" BorderThickness="2"
+                                        CornerRadius="12" Margin="0,5,0,10"
+                                        MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=ComboBox}}">
+                                    <Border.Effect>
+                                        <DropShadowEffect BlurRadius="10" Color="#FFD1DC" Opacity="0.5" ShadowDepth="2"/>
+                                    </Border.Effect>
+                                    <ScrollViewer Margin="5" SnapsToDevicePixels="True">
+                                        <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained"/>
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="ComboBoxItem">
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="Foreground" Value="#555"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Border CornerRadius="8" Margin="0,2" Name="ItemBorder" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" TargetName="ItemBorder" Value="#FFF0F5"/>
+                                <Setter Property="Foreground" Value="#FF93A8"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" TargetName="ItemBorder" Value="#FFD1DC"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.Background>
+            <ImageBrush ImageSource="fon_player_ticcet.jpg" Stretch="UniformToFill"/>
+        </Grid.Background>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Button Grid.Row="0" Content="← в лаунчер 🏠" HorizontalAlignment="Left" VerticalAlignment="Center"
+                Margin="20,0,0,0" Height="34" Width="135" FontSize="13"
+                Background="#EEFFFFFF" Foreground="#FF93A8"
+                Click="BackToLauncher_Click">
+            <Button.Effect>
+                <DropShadowEffect Color="#FFD1DC" BlurRadius="10" ShadowDepth="2" Opacity="0.6"/>
+            </Button.Effect>
+        </Button>
+
+        <Button Grid.Row="0" Content="✕" Width="30" Height="30" HorizontalAlignment="Right" VerticalAlignment="Center"
+                Margin="0,0,15,0" Background="Transparent" Foreground="#FF93A8" FontSize="16"
+                Click="CloseButton_Click" BorderThickness="0" Panel.ZIndex="100"/>
+
+        <Grid Grid.Row="1" Margin="20,0,20,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="210"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- ЛЕВОЕ МЕНЮ НАВИГАЦИИ -->
+            <Border Grid.Column="0" Background="#CCFFFFFF" CornerRadius="20" Margin="0,0,15,0">
+                <StackPanel Margin="15">
+                    <TextBlock Text="Меню 🎀" FontSize="18" FontWeight="Bold" Foreground="#CC93A8" Margin="0,10,0,25" HorizontalAlignment="Center"/>
+
+                    <Button Name="NavMyTickets" Content="Мои жалобы 📜" Height="45" Margin="0,0,0,10" Click="NavMyTickets_Click"/>
+                    <Button Name="NavNewTicket" Content="Новая жалоба ✨" Height="45" Background="#FFD1DC" Foreground="#555" Click="NavNewTicket_Click"/>
+                </StackPanel>
+            </Border>
+
+            <!-- ОБЛАСТЬ 1: СПИСОК ЖАЛОБ И ЧАТ -->
+            <Grid Grid.Column="1" Name="ViewTicketsGrid" Visibility="Visible">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="310"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Список тикетов игрока -->
+                <Border Grid.Column="0" Background="#BBFFFFFF" CornerRadius="20" Margin="0,0,15,0" Padding="12">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Text="Ваши обращения" FontSize="15" FontWeight="Bold"
+                                   Foreground="#FF93A8" Margin="5,4,0,12"/>
+
+                        <ListBox Grid.Row="1" Name="TicketsList" Background="Transparent" BorderThickness="0"
+                                 SelectionChanged="TicketsList_SelectionChanged"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                            <ListBox.ItemContainerStyle>
+                                <Style TargetType="ListBoxItem">
+                                    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                                    <Setter Property="Background" Value="Transparent"/>
+                                    <Setter Property="BorderThickness" Value="0"/>
+                                    <Setter Property="Padding" Value="0"/>
+                                    <Setter Property="Margin" Value="0"/>
+                                    <Setter Property="Cursor" Value="Hand"/>
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="ListBoxItem">
+                                                <ContentPresenter/>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </ListBox.ItemContainerStyle>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Border CornerRadius="14" Padding="11" BorderThickness="2" Width="262" Margin="2,0,2,10">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="Background" Value="White"/>
+                                                <Setter Property="BorderBrush" Value="#FFD1DC"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                                                        <Setter Property="Background" Value="#FFF9FB"/>
+                                                        <Setter Property="BorderBrush" Value="#FFB3C6"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                                                        <Setter Property="Background" Value="#FFF0F5"/>
+                                                        <Setter Property="BorderBrush" Value="#FF93A8"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <StackPanel>
+                                            <Grid Margin="0,0,0,6">
+                                                <TextBlock Text="{Binding CategoryName}" FontSize="11" FontWeight="SemiBold"
+                                                           Foreground="#888" VerticalAlignment="Center"
+                                                           TextTrimming="CharacterEllipsis" MaxWidth="148" HorizontalAlignment="Left"/>
+                                                <Border Background="{Binding StatusBadgeBackground}" CornerRadius="8"
+                                                        Padding="7,2" HorizontalAlignment="Right">
+                                                    <TextBlock Text="{Binding StatusName}" FontSize="10.5" FontWeight="Bold"
+                                                               Foreground="{Binding StatusBadgeForeground}"/>
+                                                </Border>
+                                            </Grid>
+
+                                            <TextBlock Text="{Binding Description}" FontWeight="Bold" Foreground="#555"
+                                                       MaxHeight="38" TextWrapping="Wrap" TextTrimming="CharacterEllipsis"/>
+
+                                            <TextBlock Text="{Binding CreatedAt, StringFormat='dd.MM.yyyy HH:mm'}"
+                                                       FontSize="11" Foreground="#FF93A8" Margin="0,6,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Grid>
+                </Border>
+
+                <!-- Панель чата -->
+                <Border Grid.Column="1" Background="#CCFFFFFF" CornerRadius="20" Padding="15">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid Grid.Row="0" Margin="0,0,0,10">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Name="SelectedTicketHeaderText" Text="Чат с поддержкой 💬" FontSize="16"
+                                           FontWeight="Bold" Foreground="#FF93A8" VerticalAlignment="Center"/>
+                                <Border Name="SelectedTicketStatusBadge" Visibility="Collapsed" CornerRadius="8"
+                                        Padding="8,3" Margin="10,0,0,0" VerticalAlignment="Center" Background="#FFF0F5">
+                                    <TextBlock Name="SelectedTicketStatusText" FontSize="11" FontWeight="Bold" Foreground="#FF93A8"/>
+                                </Border>
+                            </StackPanel>
+
+                            <Button Name="DeletePlayerTicketButton" Content="Удалить 🗑️" HorizontalAlignment="Right"
+                                    Height="30" Width="105" FontSize="12" Background="#FFE5EA" Foreground="#D64565"
+                                    Visibility="Collapsed" Click="DeletePlayerTicket_Click"/>
+                        </Grid>
+
+                        <Border Grid.Row="1" Name="ClosedTicketBanner" Visibility="Collapsed"
+                                Background="#ECEFF1" BorderBrush="#CFD8DC" BorderThickness="1"
+                                CornerRadius="10" Padding="10,7" Margin="0,0,0,10">
+                            <TextBlock Text="Тикет закрыт 🔒 — отправка новых сообщений недоступна."
+                                       FontSize="12" FontWeight="SemiBold" Foreground="#546E7A" HorizontalAlignment="Center"/>
+                        </Border>
+
+                        <ScrollViewer Grid.Row="2" Name="ChatScrollViewer" VerticalScrollBarVisibility="Auto" Margin="0,0,0,12">
+                            <StackPanel Name="ChatPanel">
+                                <TextBlock Text="Выберите жалобу слева, чтобы открыть чат..." Foreground="#AAA"
+                                           HorizontalAlignment="Center" Margin="0,20,0,0"/>
+                            </StackPanel>
+                        </ScrollViewer>
+
+                        <Grid Grid.Row="3">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="105"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox Grid.Column="0" Name="MessageInput" Height="40" Padding="10,8"
+                                     Background="#FFF8FA" BorderBrush="#FFD1DC" BorderThickness="2"
+                                     Margin="0,0,10,0" VerticalContentAlignment="Center"
+                                     KeyDown="MessageInput_KeyDown">
+                                <TextBox.Resources>
+                                    <Style TargetType="Border">
+                                        <Setter Property="CornerRadius" Value="12"/>
+                                    </Style>
+                                </TextBox.Resources>
+                            </TextBox>
+                            <Button Grid.Column="1" Name="SendCommentButton" Content="Отправить" Height="40" Click="SendComment_Click"/>
+                        </Grid>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- ОБЛАСТЬ 2: ФОРМА НОВОЙ ЖАЛОБЫ -->
+            <Grid Grid.Column="1" Name="ViewNewTicketGrid" Visibility="Collapsed">
+                <Border Background="#CCFFFFFF" CornerRadius="20">
+                    <Border Background="White" CornerRadius="20" HorizontalAlignment="Center" VerticalAlignment="Center" Width="480" Padding="40">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#FFD1DC" BlurRadius="30" ShadowDepth="5" Opacity="0.4"/>
+                        </Border.Effect>
+
+                        <StackPanel>
+                            <TextBlock Text="Создание тикета 📝" FontSize="26" FontWeight="Bold" Foreground="#FF93A8" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                            <TextBlock Text="Расскажи нам, что случилось, и мы обязательно поможем всё исправить!"
+                                       FontSize="13" Foreground="#888" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" Margin="0,0,0,28"/>
+
+                            <TextBlock FontSize="14" FontWeight="SemiBold" Foreground="#FF93A8" Margin="5,0,0,8" Text="Категория проблемы:"/>
+                            <ComboBox FontSize="14" Height="38" Margin="0,0,0,20" Name="CategoryComboBox"/>
+
+                            <TextBlock Text="Подробное описание:" FontSize="14" Foreground="#FF93A8" FontWeight="SemiBold" Margin="5,0,0,8"/>
+                            <TextBox Name="DescriptionBox" Height="140" TextWrapping="Wrap" AcceptsReturn="True"
+                                     Background="#FFF8FA" BorderBrush="#FFD1DC" BorderThickness="2" Padding="12"
+                                     FontSize="14" Foreground="#555" Margin="0,0,0,28" VerticalScrollBarVisibility="Auto">
+                                <TextBox.Resources>
+                                    <Style TargetType="Border">
+                                        <Setter Property="CornerRadius" Value="12"/>
+                                    </Style>
+                                </TextBox.Resources>
+                            </TextBox>
+
+                            <Button Name="SubmitTicketButton" Content="Отправить жалобу ✨" Height="45" FontSize="15" Click="SubmitNewTicket_Click">
+                                <Button.Effect>
+                                    <DropShadowEffect Color="#FF93A8" BlurRadius="15" ShadowDepth="2" Opacity="0.5"/>
+                                </Button.Effect>
+                            </Button>
+                        </StackPanel>
+                    </Border>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

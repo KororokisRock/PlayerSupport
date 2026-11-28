@@ -1,3 +1,27 @@
 spring:
   application:
-    name: app
+    name: player-support
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/player_support}
+    username: ${DATABASE_USER:player_support}
+    password: ${DATABASE_PASSWORD:}
+  autoconfigure:
+    exclude: org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration
+
+support:
+  auth:
+    access-ttl: ${ACCESS_TOKEN_TTL:15m}
+    refresh-ttl: ${REFRESH_TOKEN_TTL:6h}
+  seed:
+    player:
+      username: ${SEED_PLAYER_USERNAME:player}
+      password: ${SEED_PLAYER_PASSWORD:}
+    specialist:
+      username: ${SEED_SPECIALIST_USERNAME:specialist}
+      password: ${SEED_SPECIALIST_PASSWORD:}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

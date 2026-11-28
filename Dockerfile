@@ -1,20 +1,23 @@
-FROM eclipse-temurin:17-jdk AS build
-WORKDIR /app
+FROM eclipse-temurin:25-jdk-noble AS build
+WORKDIR /build
 
 COPY .mvn .mvn
 COPY mvnw pom.xml ./
 
-RUN chmod +x mvnw
-RUN ./mvnw dependency:go-offline
-
 COPY src ./src
-RUN ./mvnw clean package -DskipTests
+RUN chmod +x mvnw && ./mvnw --batch-mode --no-transfer-progress package -DskipTests
 
-FROM eclipse-temurin:17-jre
+FROM eclipse-temurin:25-jre-noble
 WORKDIR /app
 
-COPY --from=build /app/target/*.jar app.jar
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends curl \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --system app \
+    && useradd --system --gid app app
+COPY --from=build /build/target/*.jar app.jar
+USER app
 
-EXPOSE 14880
+EXPOSE 8080
 
 ENTRYPOINT ["java", "-jar", "app.jar"]

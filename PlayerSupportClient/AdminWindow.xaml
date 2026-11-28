@@ -1,0 +1,571 @@
+<Window x:Class="PlayerSupportClient.AdminWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Панель специалиста" Height="720" Width="1140"
+        WindowStartupLocation="CenterScreen" WindowStyle="None"
+        AllowsTransparency="True" Background="Transparent" Loaded="Window_Loaded">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="PrimaryPink" Color="#FF93A8"/>
+
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource PrimaryPink}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+            <Setter Property="RenderTransform">
+                <Setter.Value>
+                    <ScaleTransform ScaleX="1" ScaleY="1"/>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Border x:Name="BtnBorder" Background="{TemplateBinding Background}" CornerRadius="12"/>
+                            <Border x:Name="StateOverlay" Background="Black" Opacity="0" CornerRadius="12" IsHitTestVisible="False"/>
+                            <ContentPresenter Margin="10,0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="StateOverlay" Storyboard.TargetProperty="Opacity" To="0.09" Duration="0:0:0.12"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="StateOverlay" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.12"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="StateOverlay" Storyboard.TargetProperty="Opacity" To="0.20" Duration="0:0:0.07"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="StateOverlay" Storyboard.TargetProperty="Opacity" To="0.09" Duration="0:0:0.09"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Trigger.EnterActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1.035" Duration="0:0:0.12">
+                                    <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1.035" Duration="0:0:0.12">
+                                    <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.EnterActions>
+                    <Trigger.ExitActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1.0" Duration="0:0:0.12">
+                                    <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1.0" Duration="0:0:0.12">
+                                    <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.ExitActions>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Trigger.EnterActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="0.96" Duration="0:0:0.07"/>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="0.96" Duration="0:0:0.07"/>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.EnterActions>
+                    <Trigger.ExitActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1.035" Duration="0:0:0.09"/>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1.035" Duration="0:0:0.09"/>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.ExitActions>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Opacity" Value="0.55"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Стильный пастельно-розовый CheckBox -->
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="#666"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border x:Name="CheckBorder" Width="20" Height="20" CornerRadius="6"
+                                    Background="#FFF8FA" BorderBrush="#FFD1DC" BorderThickness="2"
+                                    Margin="0,0,8,0">
+                                <Path x:Name="CheckMark" Data="M 4 10 L 8 14 L 15 5"
+                                      Stroke="White" StrokeThickness="2.2"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                      Visibility="Collapsed"/>
+                            </Border>
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="CheckBorder" Property="BorderBrush" Value="#FF93A8"/>
+                                <Setter TargetName="CheckBorder" Property="Background" Value="#FFF0F5"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="CheckBorder" Property="Background" Value="#FF93A8"/>
+                                <Setter TargetName="CheckBorder" Property="BorderBrush" Value="#FF93A8"/>
+                                <Setter TargetName="CheckMark" Property="Visibility" Value="Visible"/>
+                                <Setter Property="Foreground" Value="#FF7A95"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Foreground" Value="#555"/>
+            <Setter Property="Background" Value="#FFF8FA"/>
+            <Setter Property="BorderBrush" Value="#FFD1DC"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <ToggleButton Background="{TemplateBinding Background}"
+                                          BorderBrush="{TemplateBinding BorderBrush}"
+                                          BorderThickness="{TemplateBinding BorderThickness}"
+                                          IsChecked="{Binding Path=IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                          Name="ToggleButton">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border Background="{TemplateBinding Background}"
+                                                BorderBrush="{TemplateBinding BorderBrush}"
+                                                BorderThickness="{TemplateBinding BorderThickness}"
+                                                CornerRadius="10">
+                                            <Path Data="M 0 0 L 4 4 L 8 0 Z" Fill="#FF93A8"
+                                                  HorizontalAlignment="Right" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+
+                            <ContentPresenter Content="{TemplateBinding SelectionBoxItem}"
+                                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                              ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"
+                                              IsHitTestVisible="False"
+                                              Margin="12,0,26,0"
+                                              VerticalAlignment="Center"/>
+
+                            <Popup AllowsTransparency="True" Focusable="False"
+                                   IsOpen="{TemplateBinding IsDropDownOpen}"
+                                   Name="Popup" Placement="Bottom" PopupAnimation="Slide">
+                                <Border Background="White" BorderBrush="#FFD1DC" BorderThickness="2"
+                                        CornerRadius="10" Margin="0,4,0,8"
+                                        MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=ComboBox}}">
+                                    <Border.Effect>
+                                        <DropShadowEffect BlurRadius="10" Color="#FFD1DC" Opacity="0.5" ShadowDepth="2"/>
+                                    </Border.Effect>
+                                    <ScrollViewer Margin="4" SnapsToDevicePixels="True">
+                                        <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained"/>
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="ComboBoxItem">
+            <Setter Property="Padding" Value="10,7"/>
+            <Setter Property="Foreground" Value="#555"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Border CornerRadius="8" Margin="0,2" Name="ItemBorder" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" TargetName="ItemBorder" Value="#FFF0F5"/>
+                                <Setter Property="Foreground" Value="#FF93A8"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" TargetName="ItemBorder" Value="#FFD1DC"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="ListView">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style TargetType="GridViewColumnHeader">
+            <Setter Property="Background" Value="#FFF0F5"/>
+            <Setter Property="Foreground" Value="#FF93A8"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        </Style>
+        <Style TargetType="ListViewItem">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Margin" Value="0,2,0,2"/>
+            <Setter Property="Padding" Value="4,6"/>
+            <Setter Property="BorderBrush" Value="#FFD1DC"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#FFF8FA"/>
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#FFD1DC"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.Background>
+            <ImageBrush ImageSource="fon_admin_ticcet.jpg" Stretch="UniformToFill"/>
+        </Grid.Background>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Button Grid.Row="0" Content="← в лаунчер 🏠" HorizontalAlignment="Left" VerticalAlignment="Center"
+                Margin="20,0,0,0" Height="34" Width="135" FontSize="13"
+                Background="#EEFFFFFF" Foreground="#FF93A8"
+                Click="BackToLauncher_Click">
+            <Button.Effect>
+                <DropShadowEffect Color="#FFD1DC" BlurRadius="10" ShadowDepth="2" Opacity="0.6"/>
+            </Button.Effect>
+        </Button>
+
+        <Button Grid.Row="0" Content="✕" Width="30" Height="30" HorizontalAlignment="Right" VerticalAlignment="Center"
+                Margin="0,0,15,0" Background="Transparent" Foreground="#FF93A8" FontSize="16"
+                Click="CloseButton_Click" BorderThickness="0"/>
+
+        <Grid Grid.Row="1" Margin="20,0,20,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="210"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- ЛЕВОЕ МЕНЮ -->
+            <Border Grid.Column="0" Background="#BBFFFFFF" CornerRadius="20" Margin="0,0,15,0">
+                <StackPanel Margin="15">
+                    <TextBlock Text="Рабочая панель 🛡️" FontSize="18" FontWeight="Bold" Foreground="#FF93A8"
+                               Margin="0,10,0,25" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center"/>
+                    <Button Name="NavAllTickets" Content="Общая база 🗂️" Height="45" Margin="0,0,0,10" Click="NavAllTickets_Click"/>
+                    <Button Name="NavMyTickets" Content="Мои тикеты 💬" Height="45" Background="#FFD1DC" Foreground="#555" Click="NavMyTickets_Click"/>
+                </StackPanel>
+            </Border>
+
+            <!-- ОБЛАСТЬ 1: ОБЩАЯ БАЗА -->
+            <Border Grid.Column="1" Name="ViewAllTicketsGrid" Background="#BBFFFFFF" CornerRadius="20" Padding="20">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,12">
+                        <TextBlock Text="Общая база тикетов" FontSize="20" FontWeight="Bold" Foreground="#FF93A8"/>
+                        <TextBlock Text="(Двойной клик для просмотра)" FontSize="12" Foreground="#888" Margin="14,6,0,0"/>
+                    </StackPanel>
+
+                    <!-- Фильтры по категории и статусу -->
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,14">
+                        <TextBlock Text="Категория:" VerticalAlignment="Center" Foreground="#666" FontWeight="SemiBold" Margin="0,0,8,0"/>
+                        <ComboBox Name="FilterCategoryComboBox" Width="185" Height="34" Margin="0,0,16,0"
+                                  SelectionChanged="Filter_SelectionChanged"/>
+
+                        <TextBlock Text="Статус:" VerticalAlignment="Center" Foreground="#666" FontWeight="SemiBold" Margin="0,0,8,0"/>
+                        <ComboBox Name="FilterStatusComboBox" Width="165" Height="34" Margin="0,0,16,0"
+                                  SelectionChanged="Filter_SelectionChanged"/>
+
+                        <Button Name="RefreshAllTicketsButton" Content="Обновить ↻" Height="34" Width="110"
+                                Background="#FFF0F5" Foreground="#FF93A8" Click="RefreshAllTickets_Click"/>
+                    </StackPanel>
+
+                    <ListView Grid.Row="2" Name="AllTicketsTable"
+                              MouseDoubleClick="AllTicketsTable_MouseDoubleClick"
+                              GridViewColumnHeader.Click="AllTicketsTable_HeaderClick">
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn DisplayMemberBinding="{Binding Id}" Width="60">
+                                    <GridViewColumn.Header>
+                                        <GridViewColumnHeader Content="ID" Tag="Id" Cursor="Hand"/>
+                                    </GridViewColumn.Header>
+                                </GridViewColumn>
+                                <GridViewColumn DisplayMemberBinding="{Binding CreatedAt, StringFormat='dd.MM.yy HH:mm'}" Width="120">
+                                    <GridViewColumn.Header>
+                                        <GridViewColumnHeader Content="Дата ▼" Tag="CreatedAt" Cursor="Hand"/>
+                                    </GridViewColumn.Header>
+                                </GridViewColumn>
+                                <GridViewColumn DisplayMemberBinding="{Binding AuthorDisplay}" Width="125">
+                                    <GridViewColumn.Header>
+                                        <GridViewColumnHeader Content="Автор" Tag="AuthorDisplay" Cursor="Hand"/>
+                                    </GridViewColumn.Header>
+                                </GridViewColumn>
+                                <GridViewColumn DisplayMemberBinding="{Binding CategoryName}" Width="140">
+                                    <GridViewColumn.Header>
+                                        <GridViewColumnHeader Content="Категория" Tag="CategoryName" Cursor="Hand"/>
+                                    </GridViewColumn.Header>
+                                </GridViewColumn>
+                                <GridViewColumn Width="265">
+                                    <GridViewColumn.Header>
+                                        <GridViewColumnHeader Content="Суть проблемы" Tag="Description" Cursor="Hand"/>
+                                    </GridViewColumn.Header>
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Description}" MaxWidth="250" TextTrimming="CharacterEllipsis" Foreground="#555"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Width="115">
+                                    <GridViewColumn.Header>
+                                        <GridViewColumnHeader Content="Статус" Tag="StatusName" Cursor="Hand"/>
+                                    </GridViewColumn.Header>
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Border Background="{Binding StatusBadgeBackground}" CornerRadius="8" Padding="8,2">
+                                                <TextBlock Text="{Binding StatusName}" FontSize="11" FontWeight="Bold"
+                                                           Foreground="{Binding StatusBadgeForeground}"/>
+                                            </Border>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+                </Grid>
+            </Border>
+
+            <!-- ОБЛАСТЬ 2: ПОДРОБНОСТИ ТИКЕТА -->
+            <Border Grid.Column="1" Name="ViewTicketDetailGrid" Background="#BBFFFFFF" CornerRadius="20" Padding="30" Visibility="Collapsed">
+                <StackPanel>
+                    <Button Content="← Назад к списку" Width="150" Height="30" HorizontalAlignment="Left"
+                            Background="Transparent" Foreground="#FF93A8" Click="NavAllTickets_Click" Margin="0,0,0,18"/>
+
+                    <TextBlock Text="Детали тикета 📄" FontSize="22" FontWeight="Bold" Foreground="#FF93A8" Margin="0,0,0,18"/>
+
+                    <Border Background="White" BorderBrush="#FFD1DC" BorderThickness="2" CornerRadius="15" Padding="20" Margin="0,0,0,22">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                <TextBlock Name="DetailIdText" FontSize="16" FontWeight="Bold" Foreground="#FF93A8" VerticalAlignment="Center"/>
+                                <Border Name="DetailStatusBadge" CornerRadius="8" Padding="8,3" Margin="12,0,0,0" Background="#FFF0F5">
+                                    <TextBlock Name="DetailStatusText" FontSize="11.5" FontWeight="Bold" Foreground="#FF93A8"/>
+                                </Border>
+                            </StackPanel>
+                            <TextBlock Name="DetailDateText" Foreground="#888" Margin="0,0,0,15"/>
+                            <TextBlock Text="Описание:" FontWeight="SemiBold" Foreground="#555" Margin="0,0,0,6"/>
+                            <TextBlock Name="DetailDescriptionText" TextWrapping="Wrap" Foreground="#333" FontSize="14"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="180"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Button Grid.Column="0" Name="TakeTicketButton" Content="Взять в работу ✨" Height="48"
+                                FontSize="15" Margin="0,0,12,0" Click="TakeTicket_Click">
+                            <Button.Effect>
+                                <DropShadowEffect Color="#FF93A8" BlurRadius="15" ShadowDepth="2" Opacity="0.5"/>
+                            </Button.Effect>
+                        </Button>
+
+                        <Button Grid.Column="1" Name="DeleteDetailTicketButton" Content="Удалить тикет 🗑️" Height="48"
+                                FontSize="14" Background="#FFE5EA" Foreground="#D64565" Click="DeleteDetailTicket_Click"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- ОБЛАСТЬ 3: МОИ ТИКЕТЫ (С ЧАТОМ, СМЕНОЙ СТАТУСА И УДАЛЕНИЕМ) -->
+            <Grid Grid.Column="1" Name="ViewMyTicketsGrid" Visibility="Collapsed">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="275"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Background="#BBFFFFFF" CornerRadius="20" Margin="0,0,15,0" Padding="14">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Text="Мои тикеты" FontSize="16" FontWeight="Bold" Foreground="#FF93A8" Margin="0,0,0,10"/>
+
+                        <CheckBox Grid.Row="1" Name="ShowClosedCheckBox" Content="Показать закрытые"
+                                  FontSize="12.5" Margin="2,0,0,14" Checked="ShowClosedCheckBox_Changed" Unchecked="ShowClosedCheckBox_Changed"/>
+
+                        <ListBox Grid.Row="2" Name="MyTicketsList" Background="Transparent" BorderThickness="0"
+                                 SelectionChanged="MyTicketsList_SelectionChanged"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                            <ListBox.ItemContainerStyle>
+                                <Style TargetType="ListBoxItem">
+                                    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                                    <Setter Property="Background" Value="Transparent"/>
+                                    <Setter Property="BorderThickness" Value="0"/>
+                                    <Setter Property="Padding" Value="0"/>
+                                    <Setter Property="Margin" Value="0"/>
+                                    <Setter Property="Cursor" Value="Hand"/>
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="ListBoxItem">
+                                                <ContentPresenter/>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </ListBox.ItemContainerStyle>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Border CornerRadius="14" Padding="11" BorderThickness="2" Width="228" Margin="2,0,2,10">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="Background" Value="White"/>
+                                                <Setter Property="BorderBrush" Value="#FFD1DC"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                                                        <Setter Property="Background" Value="#FFF9FB"/>
+                                                        <Setter Property="BorderBrush" Value="#FFB3C6"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                                                        <Setter Property="Background" Value="#FFF0F5"/>
+                                                        <Setter Property="BorderBrush" Value="#FF93A8"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <StackPanel>
+                                            <Grid Margin="0,0,0,5">
+                                                <TextBlock Text="{Binding CategoryName}" FontSize="10.5" FontWeight="SemiBold"
+                                                           Foreground="#888" MaxWidth="124" TextTrimming="CharacterEllipsis"
+                                                           HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                                <Border Background="{Binding StatusBadgeBackground}" CornerRadius="8"
+                                                        Padding="6,2" HorizontalAlignment="Right">
+                                                    <TextBlock Text="{Binding StatusName}" FontSize="10" FontWeight="Bold"
+                                                               Foreground="{Binding StatusBadgeForeground}"/>
+                                                </Border>
+                                            </Grid>
+                                            <TextBlock Text="{Binding Description}" FontWeight="Bold" Foreground="#555"
+                                                       MaxHeight="34" TextWrapping="Wrap" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Text="{Binding CreatedAt, StringFormat='dd.MM.yy HH:mm'}"
+                                                       FontSize="10.5" Foreground="#FF93A8" Margin="0,5,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Column="1" Background="#BBFFFFFF" CornerRadius="20" Padding="15">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Name="AdminSelectedTicketTitle" Text="Чат с игроком 💬"
+                                   FontSize="16" FontWeight="Bold" Foreground="#FF93A8" Margin="0,0,0,10"/>
+
+                        <!-- Панель управления статусом и удалением выбранного тикета -->
+                        <StackPanel Grid.Row="1" Name="TicketActionsBar" Orientation="Horizontal"
+                                    Margin="0,0,0,12" Visibility="Collapsed">
+                            <TextBlock Text="Статус:" VerticalAlignment="Center" Foreground="#666"
+                                       FontWeight="SemiBold" Margin="0,0,8,0"/>
+                            <ComboBox Name="AdminStatusComboBox" Width="145" Height="32" Margin="0,0,8,0"/>
+                            <Button Name="SaveStatusButton" Content="Сохранить" Height="32" Width="95"
+                                    FontSize="12" Margin="0,0,8,0" Click="SaveStatus_Click"/>
+                            <Button Name="CloseTicketButton" Content="Закрыть 🔒" Height="32" Width="105"
+                                    FontSize="12" Background="#FFF0F5" Foreground="#FF93A8"
+                                    Margin="0,0,8,0" Click="CloseTicket_Click"/>
+                            <Button Name="DeleteAdminTicketButton" Content="Удалить 🗑️" Height="32" Width="95"
+                                    FontSize="12" Background="#FFE5EA" Foreground="#D64565"
+                                    Click="DeleteAdminTicket_Click"/>
+                        </StackPanel>
+
+                        <Border Grid.Row="2" Name="AdminClosedBanner" Visibility="Collapsed"
+                                Background="#ECEFF1" BorderBrush="#CFD8DC" BorderThickness="1"
+                                CornerRadius="10" Padding="10,6" Margin="0,0,0,10">
+                            <TextBlock Text="Тикет закрыт 🔒 — чтобы продолжить переписку, смените статус выше."
+                                       FontSize="12" FontWeight="SemiBold" Foreground="#546E7A" HorizontalAlignment="Center"/>
+                        </Border>
+
+                        <ScrollViewer Grid.Row="3" Name="AdminChatScrollViewer" VerticalScrollBarVisibility="Auto" Margin="0,0,0,12">
+                            <StackPanel Name="AdminChatPanel">
+                                <TextBlock Text="Выберите тикет слева..." Foreground="#AAA"
+                                           HorizontalAlignment="Center" Margin="0,20,0,0"/>
+                            </StackPanel>
+                        </ScrollViewer>
+
+                        <Grid Grid.Row="4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="105"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox Grid.Column="0" Name="AdminMessageInput" Height="40" Padding="10,8"
+                                     Background="#FFF8FA" BorderBrush="#FFD1DC" BorderThickness="2"
+                                     Margin="0,0,10,0" VerticalContentAlignment="Center"
+                                     KeyDown="AdminMessageInput_KeyDown">
+                                <TextBox.Resources>
+                                    <Style TargetType="Border">
+                                        <Setter Property="CornerRadius" Value="12"/>
+                                    </Style>
+                                </TextBox.Resources>
+                            </TextBox>
+                            <Button Grid.Column="1" Name="SendAdminCommentButton" Content="Отправить" Height="40"
+                                    Click="SendAdminComment_Click"/>
+                        </Grid>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

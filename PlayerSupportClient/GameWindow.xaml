@@ -1,0 +1,171 @@
+<Window x:Class="PlayerSupportClient.GameWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Sakura Jump" Height="700" Width="560"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        KeyDown="Window_KeyDown"
+        KeyUp="Window_KeyUp">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="PrimaryPink" Color="#FF93A8"/>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource PrimaryPink}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+            <Setter Property="RenderTransform">
+                <Setter.Value>
+                    <ScaleTransform ScaleX="1" ScaleY="1"/>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Border x:Name="BtnBorder" Background="{TemplateBinding Background}" CornerRadius="10"/>
+                            <Border x:Name="StateOverlay" Background="Black" Opacity="0" CornerRadius="10" IsHitTestVisible="False"/>
+                            <ContentPresenter Margin="8,0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="StateOverlay" Storyboard.TargetProperty="Opacity" To="0.09" Duration="0:0:0.12"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="StateOverlay" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.12"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="StateOverlay" Storyboard.TargetProperty="Opacity" To="0.20" Duration="0:0:0.07"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="StateOverlay" Storyboard.TargetProperty="Opacity" To="0.09" Duration="0:0:0.09"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Trigger.EnterActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1.035" Duration="0:0:0.12"/>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1.035" Duration="0:0:0.12"/>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.EnterActions>
+                    <Trigger.ExitActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1.0" Duration="0:0:0.12"/>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1.0" Duration="0:0:0.12"/>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.ExitActions>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Trigger.EnterActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="0.96" Duration="0:0:0.07"/>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="0.96" Duration="0:0:0.07"/>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.EnterActions>
+                    <Trigger.ExitActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1.035" Duration="0:0:0.09"/>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1.035" Duration="0:0:0.09"/>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.ExitActions>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Border CornerRadius="18" ClipToBounds="True" BorderBrush="#FF2A1E2E" BorderThickness="2" Background="#FFF6ECF4">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="32"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Верхняя тонкая панель: перетаскивание, счёт и выход -->
+            <Border Grid.Row="0" Background="#EEF29BB6" BorderBrush="#FF2A1E2E" BorderThickness="0,0,0,2"
+                    MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <Grid Margin="8,0">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left">
+                        <Button Content="← Выход" Height="22" FontSize="11" Background="#FFFFFFFF" Foreground="#FFE06388"
+                                Click="BackToLauncher_Click" Margin="0,0,10,0"/>
+                        <TextBlock Name="HeightText" Text="Высота: 0 м" Foreground="White" FontWeight="Bold"
+                                   FontSize="12.5" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                        <TextBlock Name="BestHeightText" Text="Рекорд: 0 м" Foreground="#FFFFF0F5" FontWeight="SemiBold"
+                                   FontSize="12" VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <Button Content="✕" Width="24" Height="22" HorizontalAlignment="Right" VerticalAlignment="Center"
+                            Background="Transparent" Foreground="White" FontSize="12" Click="CloseButton_Click"/>
+                </Grid>
+            </Border>
+
+            <!-- Игровая область -->
+            <Grid Grid.Row="1" ClipToBounds="True">
+                <!-- Нежный пастельный фон неба -->
+                <Rectangle Name="SkyBackground">
+                    <Rectangle.Fill>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="#FFE6EBF8" Offset="0.0"/>
+                            <GradientStop Color="#FFF2E8F5" Offset="0.52"/>
+                            <GradientStop Color="#FFFAEBF0" Offset="1.0"/>
+                        </LinearGradientBrush>
+                    </Rectangle.Fill>
+                </Rectangle>
+
+                <!-- Слой 1: Нежный пиксельный пейзаж (параллакс облаков, гор и звёзд) -->
+                <Canvas Name="ParallaxCanvas" ClipToBounds="True" IsHitTestVisible="False"/>
+
+                <!-- Слой 2: Игровой мир (платформы, препятствия, героиня, частички) -->
+                <Canvas Name="GameCanvas" ClipToBounds="True"
+                        RenderOptions.BitmapScalingMode="NearestNeighbor"
+                        RenderOptions.EdgeMode="Aliased"/>
+
+                <!-- Слой 3: Подсказка управления (мягко скрывается после первых прыжков) -->
+                <Border Name="ControlsHint" HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                        Margin="0,0,0,14" Background="#CCFFFFFF" BorderBrush="#FF2A1E2E" BorderThickness="1.5"
+                        CornerRadius="10" Padding="12,5" IsHitTestVisible="False">
+                    <TextBlock Text="← → движение   ·   ↑ / Пробел прыжок (x2 двойной прыжок)"
+                               FontSize="11.5" FontWeight="SemiBold" Foreground="#FF6D4C60"/>
+                </Border>
+
+                <!-- Слой 4: Нежно-розовая вспышка при уроне/проигрыше -->
+                <Rectangle Name="DamageFlashOverlay" Fill="#FFFF9EBC" Opacity="0" IsHitTestVisible="False"/>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
