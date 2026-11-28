@@ -48,7 +48,7 @@ class SecurityConfiguration {
                 .requestCache(AbstractHttpConfigurer::disable)
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(requests -> requests
-                        .requestMatchers(HttpMethod.GET, "/actuator/health").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/actuator/health", "/actuator/health/readiness").permitAll()
                         .requestMatchers(HttpMethod.POST, "/app/auth", "/app/refresh").permitAll()
                         .requestMatchers("/app/**").authenticated()
                         .anyRequest().denyAll())
@@ -83,7 +83,7 @@ class SecurityConfiguration {
         @Override
         protected boolean shouldNotFilter(HttpServletRequest request) {
             return switch (request.getServletPath()) {
-                case "/app/auth", "/app/refresh", "/actuator/health" -> true;
+                case "/app/auth", "/app/refresh", "/actuator/health", "/actuator/health/readiness" -> true;
                 default -> false;
             };
         }

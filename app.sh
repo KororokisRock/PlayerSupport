@@ -73,23 +73,38 @@ create_env() {
         return
     fi
 
-    local database_password player_password specialist_password
+    local database_password
     database_password=$(new_password)
-    player_password=$(new_password)
-    specialist_password=$(new_password)
     (
         umask 077
         set -o noclobber
-        sed -e "s/^POSTGRES_PASSWORD=$/POSTGRES_PASSWORD=$database_password/" \
-            -e "s/^SEED_PLAYER_PASSWORD=$/SEED_PLAYER_PASSWORD=$player_password/" \
-            -e "s/^SEED_SPECIALIST_PASSWORD=$/SEED_SPECIALIST_PASSWORD=$specialist_password/" \
-            .env.example > .env
+        sed "s/^POSTGRES_PASSWORD=$/POSTGRES_PASSWORD=$database_password/" .env.example > .env
     )
-    printf 'Создан .env с паролями PostgreSQL и тестовых аккаунтов.\n'
+    printf 'Создан .env с паролем PostgreSQL.\n'
+}
+
+compose() {
+    "${docker_cmd[@]}" compose "$@"
+}
+
+clear_data() {
+    compose build backend
+    compose up -d --wait --wait-timeout 180 db
+    compose stop backend
+    compose exec -T db sh -eu -c 'exec psql -X -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' <<'SQL'
+DO $$
+BEGIN
+    IF to_regclass('public.accounts') IS NOT NULL THEN
+        TRUNCATE TABLE auth_tokens, comments, complaints, accounts RESTART IDENTITY;
+    END IF;
+END;
+$$;
+SQL
+    compose up -d --wait --wait-timeout 180
 }
 
 usage() {
-    printf 'Использование: %s {init|start|stop}\n' "$0"
+    printf 'Использование: %s {init|start|stop|clear}\n' "$0"
 }
 
 [[ $# == 1 ]] || { usage >&2; exit 2; }
@@ -105,14 +120,14 @@ case $1 in
         create_env
         printf 'Инициализация завершена. Запуск: ./app.sh start\n'
         ;;
-    start | stop)
+    start | stop | clear)
         [[ -f .env ]] || fail 'Файл .env не найден. Сначала выполните ./app.sh init.'
         select_docker
-        if [[ $1 == start ]]; then
-            "${docker_cmd[@]}" compose up -d --build --wait --wait-timeout 180
-        else
-            "${docker_cmd[@]}" compose stop
-        fi
+        case $1 in
+            start) compose up -d --build --wait --wait-timeout 180 ;;
+            stop) compose stop ;;
+            clear) clear_data ;;
+        esac
         ;;
     *) usage >&2; exit 2 ;;
 esac

@@ -5,10 +5,6 @@ services:
       DATABASE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-player_support}
       DATABASE_USER: ${POSTGRES_USER:-player_support}
       DATABASE_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
-      SEED_PLAYER_USERNAME: ${SEED_PLAYER_USERNAME:-player}
-      SEED_PLAYER_PASSWORD: ${SEED_PLAYER_PASSWORD:-}
-      SEED_SPECIALIST_USERNAME: ${SEED_SPECIALIST_USERNAME:-specialist}
-      SEED_SPECIALIST_PASSWORD: ${SEED_SPECIALIST_PASSWORD:-}
       ACCESS_TOKEN_TTL: ${ACCESS_TOKEN_TTL:-15m}
       REFRESH_TOKEN_TTL: ${REFRESH_TOKEN_TTL:-6h}
     ports:
@@ -17,7 +13,7 @@ services:
       db:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:8080/actuator/health"]
+      test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:8080/actuator/health/readiness"]
       interval: 5s
       timeout: 3s
       retries: 12
